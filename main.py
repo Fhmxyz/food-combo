@@ -10,6 +10,8 @@ LINE = (
 
 
 def main():
+    # Gate mirror: the sealed scorer requires 1-199 UTF-8 chars, not blank.
+    assert 1 <= len(LINE) <= 199 and LINE.strip(), "entry fails the gate"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
